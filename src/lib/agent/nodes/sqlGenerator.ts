@@ -1,7 +1,6 @@
 import { ChatGroq } from "@langchain/groq";
 import { BaseMessage } from "@langchain/core/messages";
-import * as fs from "fs";
-import * as path from "path";
+import { schemaStr } from "../schema";
 
 export async function sqlGenerator(messages: BaseMessage[], intent: string): Promise<string> {
   const llm = new ChatGroq({
@@ -9,8 +8,6 @@ export async function sqlGenerator(messages: BaseMessage[], intent: string): Pro
     model: "llama-3.3-70b-versatile",
     temperature: 0,
   });
-
-  const schemaStr = fs.readFileSync(path.join(process.cwd(), "schema.md"), "utf-8");
 
   let contextStr = "Conversation History:\n";
   if (intent === "followup") {
