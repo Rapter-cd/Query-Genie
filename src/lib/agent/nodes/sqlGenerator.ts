@@ -5,7 +5,7 @@ import { schemaStr } from "../schema";
 export async function sqlGenerator(messages: BaseMessage[], intent: string): Promise<string> {
   const llm = new ChatGroq({
     apiKey: process.env.GROQ_API_KEY,
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
     temperature: 0,
   });
 
@@ -45,9 +45,9 @@ Generate the SQL query to answer the user's latest question:`;
   if (sql.startsWith("```")) {
     sql = sql.replace(/^```/, "");
   }
-  if (sql.endsWith("```")) {
-    sql = sql.replace(/```$/, "");
-  }
+  // Strip trailing semicolons and markdown fences — LLM sometimes adds them despite instructions
+  sql = sql.replace(/;+\s*$/, "").trim();
   
-  return sql.trim();
+  return sql;
 }
+

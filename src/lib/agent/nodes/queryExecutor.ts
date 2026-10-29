@@ -5,8 +5,10 @@ export async function queryExecutor(sql: string): Promise<{ query_results?: any[
     throw new Error("Cannot execute invalid or empty SQL");
   }
 
-  let finalSql = sql;
+  // Strip trailing semicolon — LLM sometimes adds one, and appending LIMIT after it breaks syntax
+  let finalSql = sql.replace(/;\s*$/, "").trim();
   
+  // Row limit enforcement: inject LIMIT 200 if not already present
   if (!/LIMIT\s+\d+/i.test(finalSql)) {
     finalSql += "\nLIMIT 200";
   }
@@ -36,3 +38,4 @@ export async function queryExecutor(sql: string): Promise<{ query_results?: any[
     await client.end();
   }
 }
+

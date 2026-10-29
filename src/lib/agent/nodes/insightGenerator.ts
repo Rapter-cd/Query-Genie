@@ -8,7 +8,7 @@ export async function insightGenerator(results: any[], messages: BaseMessage[]):
 
   const llm = new ChatGroq({
     apiKey: process.env.GROQ_API_KEY,
-    model: "llama-3.1-8b-instant",
+    model: "openai/gpt-oss-20b",
     temperature: 0.3,
   });
 
@@ -29,3 +29,4 @@ Do not mention the SQL query or JSON structure.`;
   
   return response.content as string;
 }
+

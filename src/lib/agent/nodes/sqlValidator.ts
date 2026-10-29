@@ -65,3 +65,4 @@ export async function sqlValidator(sql: string): Promise<{ valid: boolean; reaso
 
   return { valid: true };
 }
+

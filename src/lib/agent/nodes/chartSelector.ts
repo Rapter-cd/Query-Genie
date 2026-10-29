@@ -26,3 +26,4 @@ export async function chartSelector(results: any[]): Promise<any> {
 
   return { type: "table" };
 }
+
